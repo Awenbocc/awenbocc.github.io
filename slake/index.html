@@ -1,410 +1,251 @@
 <!DOCTYPE html>
-<html class="has-navbar-fixed-top">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-<title>SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering - Med-VQA</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering</title>
+  <meta name="description" content="SLAKE is a bilingual (English and Chinese) medical visual question answering dataset with physician-labelled visual annotations and a medical knowledge graph. ISBI 2021.">
+  <meta name="keywords" content="SLAKE, Med-VQA, medical visual question answering, dataset, knowledge graph">
+  <meta property="og:title" content="SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering">
+  <meta property="og:description" content="A bilingual Med-VQA dataset with visual annotations and a medical knowledge graph. ISBI 2021.">
+  <meta property="og:url" content="https://www.med-vqa.com/slake/">
+  <meta property="og:image" content="https://www.med-vqa.com/slake/images/slake.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/outdated-browser/1.1.5/outdatedbrowser.min.css">
-
-
-
-
-<meta name="description" content="SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering">
-
-
-
-
-
-    <meta name="description" content="SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering">
-<meta property="og:type" content="article">
-<meta property="og:title" content="SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering">
-<meta property="og:url" content="http://example.com/slake/index.html">
-<meta property="og:site_name" content="Med-VQA">
-<meta property="og:description" content="SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/slake/images/slake.png">
-<meta property="article:published_time" content="2021-01-31T04:51:25.000Z">
-<meta property="article:modified_time" content="2021-03-23T12:23:57.086Z">
-<meta property="article:author" content="Awenbocc">
-<meta property="article:tag" content="Med-VQA">
-<meta property="article:tag" content="Dataset">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/slake/images/slake.png">
-
-
-
-
-
-<link rel="icon" href="/images/favicon.png">
-
-
-<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Ovo|Source+Code+Pro">
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/bulma/0.6.2/css/bulma.min.css">
-
-
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/lightgallery/1.6.8/css/lightgallery.min.css">
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.6.5/css/justifiedGallery.min.css">
-
-
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/atom-one-light.min.css">
-
-
-<link rel="stylesheet" href="/css/style.css">
-
-
-<script defer src="//use.fontawesome.com/releases/v5.0.8/js/all.js"></script>
-
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
-
-
-<meta name="generator" content="Hexo 5.2.0"></head>
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
 <body>
-    
-<nav class="navbar is-transparent is-fixed-top navbar-main" role="navigation" aria-label="main navigation">
-    <div class="container">
-        <div class="navbar-brand">
-            <a class="navbar-item navbar-logo" href="/">
-                
-                <img src="/images/logo.png" alt="" height="28">
-                
-            </a>
-            <div class="navbar-burger">
-                <span></span>
-                <span></span>
-                <span></span>
+
+  <nav class="project-nav">
+    <a href="/">Med-VQA</a>
+    <a href="/slake/" class="is-current">SLAKE</a>
+    <a href="/GEMeX/">GEMeX</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><img src="static/images/favicon.png" alt="" style="width: 65px; height: 65px; vertical-align: middle; margin-right: 8px;">SLAKE</h1>
+            <p class="project-subtitle">A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering</p>
+            <p class="publication-venue">ISBI 2021 (Oral)</p>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Bo Liu<sup style="color: #1E90FF;"> 1</sup>,</span>
+              <span class="author-block">Li-Ming Zhan<sup style="color: #1E90FF;"> 1 &dagger;</sup>,</span>
+              <span class="author-block">Li Xu<sup style="color: #1E90FF;"> 1 &dagger;</sup>,</span>
+              <span class="author-block">Lin Ma<sup style="color: #FFA500;"> 2</sup>,</span>
+              <span class="author-block">Yan Yang<sup style="color: #3CB371;"> 3</sup>,</span>
+              <span class="author-block">Xiao-Ming Wu<sup style="color: #1E90FF;"> * 1</sup></span>
             </div>
-        </div>
-        
-        <div class="navbar-menu navbar-start">
-            
-            <a class="navbar-item "
-               href="/archives">Archives</a>
-            
-            <a class="navbar-item "
-               href="/about">About</a>
-            
-        </div>
-        
-        <div class="navbar-menu navbar-end">
-            
-            <a class="navbar-item search" title="Search" href="javascript:;">
-                <i class="fas fa-search"></i>
-            </a>
-            
-            
-            
-        </div>
-    </div>
-</nav>
 
-    <section class="section">
-    <div class="container">
-    <article class="article content gallery" itemscope itemprop="blogPost">
-    <h1 class="article-title is-size-3 is-size-4-mobile" itemprop="name">
-        
-            SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering
-        
-    </h1>
-    <div class="article-meta columns is-variable is-1 is-multiline is-mobile is-size-7-mobile">
-        <span class="column is-narrow">
-            
-                <time datetime="2021-01-31T04:51:25.000Z" itemprop="datePublished">Jan 31 2021</time>
-            
-        </span>
-        
-        
-        <span class="column is-narrow">
-            
-            
-            a minute read (About 162 words)
-        </span>
-        
-    </div>
-    <div class="article-entry is-size-6-mobile" itemprop="articleBody">
-    
-        <html><head></head><body><p><img src="images/slake.png"><br>The report of <strong>SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering</strong> [ISBI 2021 oral]. We build a large bilingual dataset, SLAKE, with comprehensive semantic labels annotated by experienced physicians and a new structural medical knowledge base for Med-VQA. Besides, SLAKE includes richer modalities and covers more human body parts than the currently available dataset</p>
-<a id="more"></a>
-<h3 id="gt-Download"><a href="#gt-Download" class="headerlink" title="&gt;Download"></a>&gt;Download</h3><p>[News] SLAKE 1.0 can be downloaded from <a href="https://link.jscdn.cn/googledrive/aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL2ZpbGUvZC8xRVowV3BPNVo2QkpVcUMzaVBCUUpKUzFJTldTTXNoN1Uvdmlldz91c3A9c2hhcmluZw==.zip">here</a> (or <a href="https://drive.google.com/file/d/1EZ0WpO5Z6BJUqC3iPBQJJS1INWSMsh7U/view?usp=sharing">Google Drive</a>, <a href="https://huggingface.co/datasets/BoKelvin/SLAKE">Huggingface</a>).<br>       (<em>We have cleaned up the dataset again, which may be slightly different from the original paper. Any questions or mistakes, please contact <a href="mailto:boliu.kelvin@gmail.com">us</a>. Thank you!!! </em>)</p>
-<p>[News] We release <a href="https://www.med-vqa.com/GEMeX/">GEMeX</a>, a large-scale Med-VQA dataset for chest X-rays with multimodal explainability!</p>
-<h3 id="gt-Features"><a href="#gt-Features" class="headerlink" title="&gt;Features"></a>&gt;Features</h3><ul>
-<li><strong>Visual Annotations</strong> <ol>
-<li><em>Masks</em> for semantic segmentation</li>
-<li><em>Bounding</em> boxes for object dection</li>
-</ol>
-</li>
-<li><strong>Diverse Questions</strong><ol>
-<li><em>Knowledge-based Questions</em>: involve external medical knowledge (solved by provided medical knowledge graph)</li>
-<li><em>Bilingual</em> : English &amp; Chinese</li>
-</ol>
-</li>
-<li><strong>Large Scale</strong><ol>
-<li>More question-image pairs</li>
-<li>More body parts: brain, neck, chest, abdomen, and pelvic cavity</li>
-</ol>
-</li>
-</ul>
-<h3 id="gt-Contributors"><a href="#gt-Contributors" class="headerlink" title="&gt;Contributors"></a>&gt;Contributors</h3><ul>
-<li>Bo Liu</li>
-<li>Li-Ming Zhan</li>
-<li>Li Xu</li>
-<li><a target="_blank" rel="noopener" href="http://www4.comp.polyu.edu.hk/~csxmwu/">Xiao-Ming Wu (Supervisor)</a></li>
-</ul>
-</body></html>
-    
-    </div>
-    
-    <div class="columns is-variable is-1 is-multiline is-mobile">
-    
-        <span class="column is-narrow"><a class="tag is-light article-tag" href="/tags/Med-VQA/">#Med-VQA</a></span>
-    
-        <span class="column is-narrow"><a class="tag is-light article-tag" href="/tags/Dataset/">#Dataset</a></span>
-    
-    </div>
-    
-    
-</article>
-
-
-
-
-<div class="comments">
-    <h3 class="title is-4">Comments</h3>
-    
-<script>
-    var disqus_config = function () {
-        this.page.url = 'http://example.com/slake/';
-        this.page.identifier = 'slake/';
-        
-        this.language = 'en';
-        
-    };
-    (function() {
-        var d = document, s = d.createElement('script');  
-        s.src = '//' + 'awenbocc' + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-
-<div id="disqus_thread">
-    
-    <noscript>Please enable JavaScript to view the <a target="_blank" rel="noopener" href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-</div>
-</div>
-
-    </div>
-</section>
-    <footer class="footer">
-    <div class="container">
-        <div class="columns content">
-            <div class="column is-narrow has-text-centered">
-                &copy; 2021 Awenbocc&nbsp;
-                Powered by <a href="http://hexo.io/" target="_blank">Hexo</a> & <a
-                        target="_blank" rel="noopener" href="http://github.com/ppoffice/hexo-theme-minos">Minos</a>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup style="color: #1E90FF;">1 </sup>The Hong Kong Polytechnic University, Hong Kong,
+              <br><sup style="color: #FFA500;">2 </sup>West China Hospital of Sichuan University, China,
+              <br><sup style="color: #3CB371;">3 </sup>Sichuan Academy of Medical Sciences, Sichuan Provincial People's Hospital, China.
+              </span>
+              <span class="eql-cntrb"><small><br><br><sup>&dagger;</sup>Equal contribution &nbsp; <sup>*</sup>Corresponding author</small></span>
+              <br>
+              <span class="eql-cntrb">Any questions: <a href="mailto:boliu.kelvin@gmail.com">boliu.kelvin@gmail.com</a></span>
             </div>
-            <div class="column is-hidden-mobile"></div>
 
-            
-            
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2102.09542" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/BoKelvin/SLAKE" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon" style="vertical-align: middle; font-size: 20px;">&#129303;</span>
+                  <span>Dataset</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://drive.google.com/file/d/1EZ0WpO5Z6BJUqC3iPBQJJS1INWSMsh7U/view?usp=sharing" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-google-drive"></i></span>
+                  <span>Google Drive</span>
+                </a>
+              </span>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-</footer>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.2/moment-with-locales.min.js"></script>
+  </section>
 
-<!-- test if the browser is outdated -->
-<div id="outdated">
-    <h6>Your browser is out-of-date!</h6>
-    <p>Update your browser to view this website correctly. <a id="btnUpdateBrowser" target="_blank" rel="noopener" href="http://outdatedbrowser.com/">Update my browser now </a></p>
-    <p class="last"><a href="#" id="btnCloseUpdateBrowser" title="Close">&times;</a></p>
-</div>
-<script src="//cdnjs.cloudflare.com/ajax/libs/outdated-browser/1.1.5/outdatedbrowser.min.js"></script>
-<script>
-    $(document).ready(function () {
-        // plugin function, place inside DOM ready function
-        outdatedBrowser({
-            bgColor: '#f25648',
-            color: '#ffffff',
-            lowerThan: 'flex'
-        })
-    });
-</script>
-
-<script>
-    window.FontAwesomeConfig = {
-        searchPseudoElements: true
-    }
-    moment.locale("en-AU");
-</script>
-
-
-    
-    
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-<script>
-    MathJax.Hub.Config({
-        "HTML-CSS": {
-            matchFontHeight: false
-        },
-        SVG: {
-            matchFontHeight: false
-        },
-        CommonHTML: {
-            matchFontHeight: false
-        },
-        tex2jax: {
-            inlineMath: [
-                ['$','$'],
-                ['\\(','\\)']
-            ]
-        }
-    });
-</script>
-
-    
-    
-    
-    
-<script src="//cdnjs.cloudflare.com/ajax/libs/lightgallery/1.6.8/js/lightgallery-all.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.6.5/js/jquery.justifiedGallery.min.js"></script>
-<script>
-    (function ($) {
-        $(document).ready(function () {
-            if (typeof($.fn.lightGallery) === 'function') {
-                $('.article.gallery').lightGallery({ selector: '.gallery-item' });
-            }
-            if (typeof($.fn.justifiedGallery) === 'function') {
-                $('.justified-gallery').justifiedGallery();
-            }
-        });
-    })(jQuery);
-</script>
-
-    
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js"></script>
-    <style>
-        .hljs {
-            position: relative;
-        }
-
-        .hljs .clipboard-btn {
-            float: right;
-            color: #9a9a9a;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-
-        .hljs .clipboard-btn:hover {
-          color: #8a8a8a;
-        }
-
-        .hljs > .clipboard-btn {
-            display: none;
-            position: absolute;
-            right: 4px;
-            top: 4px;
-        }
-
-        .hljs:hover > .clipboard-btn {
-            display: inline;
-        }
-
-        .hljs > figcaption > .clipboard-btn {
-            margin-right: 4px;
-        }
-    </style>
-    <script>
-      $(document).ready(function () {
-        $('figure.hljs').each(function(i, figure) {
-          var codeId = 'code-' + i;
-          var code = figure.querySelector('.code');
-          var copyButton = $('<button>Copy <i class="far fa-clipboard"></i></button>');
-          code.id = codeId;
-          copyButton.addClass('clipboard-btn');
-          copyButton.attr('data-clipboard-target-id', codeId);
-
-          var figcaption = figure.querySelector('figcaption');
-
-          if (figcaption) {
-            figcaption.append(copyButton[0]);
-          } else {
-            figure.prepend(copyButton[0]);
-          }
-        })
-
-        var clipboard = new ClipboardJS('.clipboard-btn', {
-          target: function(trigger) {
-            return document.getElementById(trigger.getAttribute('data-clipboard-target-id'));
-          }
-        });
-        clipboard.on('success', function(e) {
-          e.clearSelection();
-        })
-      })
-    </script>
-
-    
-    
-
-    
-
-
-
-<script src="/js/script.js"></script>
-
-
-    
-    <div class="searchbox ins-search">
-    <div class="searchbox-mask"></div>
-    <div class="searchbox-container ins-search-container">
-        <div class="searchbox-input-wrapper">
-            <input type="text" class="searchbox-input ins-search-input" placeholder="Type something..." />
-            <span class="searchbox-close ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
-        </div>
-        <div class="searchbox-result-wrapper ins-section-wrapper">
-            <div class="ins-section-container"></div>
-        </div>
+  <!-- Teaser -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered">
+        <img src="images/slake.png" alt="A radiology image with segmentation masks and bounding boxes, next to knowledge-based and vision-only questions in English and Chinese">
+      </div>
     </div>
-</div>
-<script>
-    (function (window) {
-        var INSIGHT_CONFIG = {
-            TRANSLATION: {
-                POSTS: 'Posts',
-                PAGES: 'Pages',
-                CATEGORIES: 'Categories',
-                TAGS: 'Tags',
-                UNTITLED: '(Untitled)',
-            },
-            CONTENT_URL: '/content.json',
+  </section>
+
+  <!-- Overview -->
+  <section class="hero teaser" id="more">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <h2 class="title is-3 has-text-centered"><span class="icon section-star">&#127775;</span>Overview</h2>
+        <div class="content has-text-justified">
+          <p>SLAKE is a bilingual (English and Chinese) dataset for medical visual question answering. Experienced physicians labelled the radiology images and proposed the questions, and a structured medical knowledge graph supports questions that cannot be answered from the image alone.</p>
+        </div>
+
+        <div class="columns is-mobile is-multiline is-centered stat-row">
+          <div class="column is-one-third-mobile"><p class="stat-number">642</p><p>radiology images</p></div>
+          <div class="column is-one-third-mobile"><p class="stat-number">14,028</p><p>QA pairs</p></div>
+          <div class="column is-one-third-mobile"><p class="stat-number">5,232</p><p>knowledge triplets</p></div>
+          <div class="column is-one-third-mobile"><p class="stat-number">39</p><p>organs</p></div>
+          <div class="column is-one-third-mobile"><p class="stat-number">12</p><p>diseases</p></div>
+        </div>
+
+        <div class="columns content feature-row">
+          <div class="column">
+            <h3 class="title is-5">Visual annotations</h3>
+            <p>Segmentation masks for semantic segmentation and bounding boxes for object detection.</p>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Diverse questions</h3>
+            <p>Ten content types, both vision-only and knowledge-based, in English and Chinese.</p>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Broad coverage</h3>
+            <p>CT, MRI and X-ray images of the head, neck, chest, abdomen and pelvic cavity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered">
+        <h2 class="title is-3"><span class="icon section-star">&#127775;</span>Framework</h2>
+        <img src="images/framework.png" alt="Med-VQA framework with a vision-only branch and a knowledge-based branch that uses graph embeddings" class="figure-img">
+        <p class="figure-note">The baseline framework evaluated on SLAKE: vision-only and knowledge-based questions take separate branches.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered">
+        <h2 class="title is-3"><span class="icon section-star">&#127775;</span>Dataset Statistics</h2>
+        <img src="images/distribution.png" alt="Pie charts: images by body part and questions by content type" class="figure-img">
+        <p class="figure-note">Left: images by body part. Right: questions by content type.</p>
+
+        <div class="table-container">
+          <table class="table is-hoverable stat-table">
+            <thead>
+              <tr><th></th><th>Train</th><th>Validation</th><th>Test</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>Images</th><td>450</td><td>96</td><td>96</td><td>642</td></tr>
+              <tr><th>QA pairs</th><td>9,849</td><td>2,109</td><td>2,070</td><td>14,028</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-container">
+          <table class="table is-hoverable stat-table">
+            <thead>
+              <tr><th>Dataset</th><th>Images</th><th>QA pairs</th><th>Question types</th><th>Languages</th><th>Knowledge graph</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>VQA-RAD</td><td>315</td><td>3.5K</td><td>Vision-only</td><td>EN</td><td>No</td></tr>
+              <tr class="has-background-light"><th>SLAKE</th><td>642</td><td>14K</td><td>Knowledge-based &amp; vision-only</td><td>EN &amp; ZH</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-note">Numbers as reported in the paper.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download and news -->
+  <section class="hero teaser" id="Download">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <h2 class="title is-3 has-text-centered"><span class="icon section-star">&#127775;</span>Download &amp; News</h2>
+        <div class="content">
+          <ul>
+            <li>SLAKE 1.0 can be downloaded from <a href="https://huggingface.co/datasets/BoKelvin/SLAKE" target="_blank" rel="noopener">Hugging Face</a>, <a href="https://drive.google.com/file/d/1EZ0WpO5Z6BJUqC3iPBQJJS1INWSMsh7U/view?usp=sharing" target="_blank" rel="noopener">Google Drive</a> or <a href="https://link.jscdn.cn/googledrive/aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL2ZpbGUvZC8xRVowV3BPNVo2QkpVcUMzaVBCUUpKUzFJTldTTXNoN1Uvdmlldz91c3A9c2hhcmluZw==.zip" target="_blank" rel="noopener">this mirror</a>.</li>
+            <li>We have cleaned up the dataset again, so it may differ slightly from the original paper. For questions or mistakes, please <a href="mailto:boliu.kelvin@gmail.com">contact us</a>.</li>
+            <li>We release <a href="/GEMeX/">GEMeX</a>, a large-scale Med-VQA dataset for chest X-rays with multimodal explainability.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{liu2021slake,
+  title     = {{SLAKE}: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual Question Answering},
+  author    = {Liu, Bo and Zhan, Li-Ming and Xu, Li and Ma, Lin and Yang, Yan and Wu, Xiao-Ming},
+  booktitle = {2021 IEEE 18th International Symposium on Biomedical Imaging (ISBI)},
+  pages     = {1650--1654},
+  year      = {2021},
+  doi       = {10.1109/ISBI48211.2021.9434010}
+}</code></pre>
+    </div>
+  </section>
+  <!--End BibTex citation -->
+
+  <section class="section" id="comments">
+    <div class="container is-max-desktop">
+      <h2 class="title is-4">Comments</h2>
+      <div id="disqus_thread">
+        <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript" target="_blank" rel="noopener">comments powered by Disqus.</a></noscript>
+      </div>
+      <script>
+        // Same identifier and url as the previous page, so existing comments stay attached.
+        var disqus_config = function () {
+          this.page.url = 'http://example.com/slake/';
+          this.page.identifier = 'slake/';
+          this.language = 'en';
         };
-        window.INSIGHT_CONFIG = INSIGHT_CONFIG;
-    })(window);
-</script>
-
-<script src="/js/insight.js"></script>
-
-    
-    
-    <div align="center">
-    <a target="_blank" rel="noopener" href='https://mapmyvisitors.com/web/1caa4'>
-        <img src='https://mapmyvisitors.com/map.png?cl=82828c&w=400&t=tt&d=P2yPT2GtEEQnNXCNAWVVa6iCRNtrdgO57gDAdLoW73E&co=ffffff&ct=808080'/>
-    </a>
+        (function () {
+          var d = document, s = d.createElement('script');
+          s.src = '//awenbocc.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', +new Date());
+          (d.head || d.body).appendChild(s);
+        })();
+      </script>
     </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div align="center">
+    <a href="https://mapmyvisitors.com/web/1caa4" title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=P2yPT2GtEEQnNXCNAWVVa6iCRNtrdgO57gDAdLoW73E&cl=ffffff" alt="Visitor map"></a>
+  </div>
+
 </body>
 </html>

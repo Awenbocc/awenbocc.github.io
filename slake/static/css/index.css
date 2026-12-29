@@ -1,0 +1,156 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+
+.publication-title {
+}
+
+.publication-banner {
+  max-height: parent;
+
+}
+
+.publication-banner video {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  object-fit: fit;
+}
+
+.publication-header .hero-body {
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+    color: #555;
+    width: fit-content;
+    font-weight: bold;
+}
+
+.publication-awards {
+    color: #ff3860;
+    width: fit-content;
+    font-weight: bolder;
+}
+
+.publication-authors {
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-banner img {
+}
+
+.publication-authors {
+  /*color: #4286f4;*/
+}
+
+.publication-video {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+
+    overflow: hidden;
+    border-radius: 10px !important;
+}
+
+.publication-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.publication-body img {
+}
+
+.results-carousel {
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  margin: 5px;
+  overflow: hidden;
+  padding: 20px;
+  font-size: 0;
+}
+
+.results-carousel video {
+  margin: 0;
+}
+
+.slider-pagination .slider-page {
+  background: #000000;
+}
+
+.eql-cntrb { 
+  font-size: smaller;
+}
+
+
+
+
+/* Shared by the SLAKE and GEMeX project pages */
+.project-nav { display: flex; justify-content: center; gap: 2rem; padding: 0.9rem 1rem; border-bottom: 1px solid #eee; font-family: 'Google Sans', sans-serif; }
+.project-nav a { color: #4a4a4a; }
+.project-nav a:hover { color: #000; }
+.project-nav a.is-current { color: #000; font-weight: 700; border-bottom: 2px solid #363636; }
+.project-subtitle { font-family: 'Google Sans', sans-serif; font-size: 1.5rem; color: #555; max-width: 44rem; margin: -0.75rem auto 0.5rem; }
+.publication-venue { margin: 0 auto 1.25rem; }
+.section-star { font-size: 30px; margin-right: 10px; }
+.stat-row { margin: 1rem 0 1.5rem; text-align: center; }
+.stat-number { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.feature-row { text-align: center; }
+.figure-img { width: 100%; max-width: 760px; height: auto; }
+.figure-note { color: #666; font-size: 0.9rem; margin: 0.5rem 0 1.5rem; }
+.stat-table { margin: 0 auto; }
+.stat-table th, .stat-table td { text-align: center !important; }
+.teaser iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.hero.teaser > .container { width: 100%; }
+.teaser .hero-body > iframe { display: block; margin: 0 auto; }
