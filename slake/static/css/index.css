@@ -137,7 +137,7 @@ body {
 
 
 /* Shared by the SLAKE and GEMeX project pages */
-.project-nav { display: flex; justify-content: center; gap: 2rem; padding: 0.9rem 1rem; border-bottom: 1px solid #eee; font-family: 'Google Sans', sans-serif; }
+.project-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; padding: 0.9rem 1rem; border-bottom: 1px solid #eee; font-family: 'Google Sans', sans-serif; }
 .project-nav a { color: #4a4a4a; }
 .project-nav a:hover { color: #000; }
 .project-nav a.is-current { color: #000; font-weight: 700; border-bottom: 2px solid #363636; }
