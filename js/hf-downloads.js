@@ -1,20 +1,28 @@
 // Hugging Face downloads of the datasets, read live from the Hugging Face API.
-// Draws the total next to the pageview badge (#hf-downloads, on every page) and
-// the per-dataset table (#hf-download-table, on /downloads/).
+// Draws the total next to the pageview badge (#hf-downloads, on every page), each
+// project's own total near the top of its page ([data-hf-project]) and the
+// per-dataset table (#hf-download-table, on /downloads/).
 (function () {
   var datasets = [
-    { id: 'BoKelvin/SLAKE', name: 'SLAKE' },
-    { id: 'BoKelvin/GEMeX-VQA', name: 'GEMeX' },
-    { id: 'BoKelvin/GEMeX-ThinkVG', name: 'GEMeX-RMCoT' },
+    { id: 'BoKelvin/SLAKE', name: 'SLAKE', project: 'slake' },
+    { id: 'BoKelvin/GEMeX-VQA', name: 'GEMeX', project: 'gemex' },
+    { id: 'BoKelvin/GEMeX-ThinkVG', name: 'GEMeX-RMCoT', project: 'rmcot' },
     // SLAKE copies published by others
-    { id: 'Voxel51/SLAKE', name: 'SLAKE (community copy)' },
-    { id: 'mdwiratathya/SLAKE-vqa-english', name: 'SLAKE English (community copy)' }
+    { id: 'Voxel51/SLAKE', name: 'SLAKE (community copy)', project: 'slake' },
+    { id: 'mdwiratathya/SLAKE-vqa-english', name: 'SLAKE English (community copy)', project: 'slake' }
   ];
-  var fallback = '172,878+'; // total on 2026-12-31, kept if Hugging Face cannot be reached
+  // Totals on 2026-12-31, kept if Hugging Face cannot be reached.
+  var fallback = '172,878+';
+  var projects = {
+    slake: { fallback: '168,037+', note: 'incl. community copies' },
+    gemex: { fallback: '2,286+' },
+    rmcot: { fallback: '2,555+' }
+  };
 
   var slot = document.getElementById('hf-downloads');
   var table = document.getElementById('hf-download-table');
-  if (!slot && !table) return;
+  var headlines = document.querySelectorAll('[data-hf-project]');
+  if (!slot && !table && !headlines.length) return;
 
   function apiUrl(id) {
     return 'https://huggingface.co/api/datasets/' + id +
@@ -64,6 +72,38 @@
     }).catch(function () {}); // keep the fallback rather than show a partial sum
   }
 
+  // The one-line total at the top of a project page.
+  function drawHeadline(holder) {
+    var key = holder.getAttribute('data-hf-project');
+    var project = projects[key];
+    if (!project) return;
+
+    var line = document.createElement('a');
+    line.href = '/downloads/';
+    line.title = 'All time, read live from Hugging Face. Click for the breakdown.';
+    line.style.cssText = 'display:inline-block;padding:0.1em 0.9em;border:1px solid #cfe0ff;border-radius:2em;' +
+      'background:#eef4ff;color:#4a4a4a;font-size:0.9rem';
+    var number = document.createElement('strong');
+    number.textContent = project.fallback;
+    number.style.color = '#1a5fd0';
+    line.appendChild(number);
+    line.appendChild(document.createTextNode(' downloads on Hugging Face'));
+    if (project.note) {
+      var note = document.createElement('span');
+      note.textContent = ' (' + project.note + ')';
+      note.style.color = '#7a7a7a';
+      line.appendChild(note);
+    }
+    holder.style.margin = '0 0 0.9rem';
+    holder.appendChild(line);
+
+    Promise.all(requests.filter(function (request, i) {
+      return datasets[i].project === key;
+    })).then(function (rows) {
+      number.textContent = format(sum(rows, 'downloadsAllTime'));
+    }).catch(function () {});
+  }
+
   function drawTable() {
     function cell(row, className) {
       var td = document.createElement('td');
@@ -111,5 +151,6 @@
 
   if (slot) drawBadge();
   if (table) drawTable();
+  Array.prototype.forEach.call(headlines, drawHeadline);
   all.catch(function () {});
 })();
